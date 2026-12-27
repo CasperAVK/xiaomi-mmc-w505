@@ -16,7 +16,6 @@
   <br>
   <b>Умный Bluetooth-градусник Xiaomi Mijia MMC-W505</b>
   <br>
-  <sub>Источник фотографии: <a href="https://www.vopmart.com/xiaomi-mijia-medical-electronic-thermometer.html">Vopmart</a></sub>
 </p>
 
 ## Возможности
