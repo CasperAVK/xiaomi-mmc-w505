@@ -1,24 +1,27 @@
 {
   "domain": "mmc_w505",
   "name": "Xiaomi MMC-W505",
-  "version": "0.1.1",
-  "config_flow": true,
   "bluetooth": [
     {
       "service_data_uuid": "0000fe95-0000-1000-8000-00805f9b34fb",
       "connectable": false
     }
   ],
+  "categories": [
+    "health_wellbeing"
+  ],
+  "codeowners": [
+    "@CasperAVK"
+  ],
+  "config_flow": true,
   "dependencies": [
     "bluetooth",
     "bluetooth_adapters"
   ],
+  "documentation": "https://github.com/CasperAVK/xiaomi-mmc-w505",
   "integration_type": "device",
   "iot_class": "local_push",
-  "codeowners": [
-    "@CasperAVK"
-  ],
+  "issue_tracker": "https://github.com/CasperAVK/xiaomi-mmc-w505/issues",
   "requirements": [],
-  "documentation": "https://github.com/CasperAVK/xiaomi-mmc-w505",
-  "issue_tracker": "https://github.com/CasperAVK/xiaomi-mmc-w505/issues"
+  "version": "0.1.1"
 }
