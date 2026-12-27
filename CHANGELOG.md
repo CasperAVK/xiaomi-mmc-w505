@@ -1,5 +1,13 @@
 # Changelog
+## 0.1.2 — HACS installation and repository improvements
 
+- Confirmed successful installation via HACS.
+- Added a one-click HACS installation link.
+- Added HACS and Hassfest validation workflows.
+- Improved integration metadata.
+- Updated English and Russian documentation.
+- Added thermometer product photo and dashboard preview.
+- No changes to the measurement logic.
 ## 0.1.1 — first public release
 
 - Retain the tested 0.1.1 Bluetooth measurement logic and per-device storage.
