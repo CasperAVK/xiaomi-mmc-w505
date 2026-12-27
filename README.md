@@ -13,7 +13,15 @@ A local, unofficial Home Assistant custom integration for the Xiaomi / Miaomiaoc
 It uses Home Assistant's shared Bluetooth subsystem rather than requiring dedicated ESPHome firmware, MQTT, Xiaomi cloud access or a bind key.
 
 ## Features
-
+<p align="center">
+  <img src="https://www.vopmart.com/media/wysiwyg/Xiaomi/Mijia/Mijia_Medical_Electronic_Thermometer-04.jpg"
+       alt="Xiaomi Mijia MMC-W505 Bluetooth Thermometer"
+       width="450">
+  <br>
+  <b>Xiaomi Mijia MMC-W505 Bluetooth Thermometer</b>
+  <br>
+  <sub>Product image: <a href="https://www.vopmart.com/xiaomi-mijia-medical-electronic-thermometer.html">Vopmart</a></sub>
+</p>
 - Live sensor temperature during an active BLE GATT session.
 - Preliminary quick reading and final full reading; both are retained from the same measurement session when received.
 - Measurement status, elapsed time, estimated time remaining and progress.
