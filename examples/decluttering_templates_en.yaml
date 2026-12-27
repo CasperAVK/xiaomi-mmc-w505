@@ -1,0 +1,409 @@
+# Add to the root of the raw configuration of the Lovelace dashboard.
+# If decluttering_templates already exists, merge the three templates into it.
+# Do not duplicate the key or overwrite existing views.
+# Requires Decluttering Card, Mushroom (legacy-template-card) and card-mod.
+
+decluttering_templates:
+  thermometer_measurement:
+    card:
+      type: conditional
+      conditions:
+        - condition: state
+          entity: 'binary_sensor.mmc_w505_[[id]]_measurement_active'
+          state: "on"
+      card:
+        type: custom:mushroom-legacy-template-card
+        entity: 'sensor.mmc_w505_[[id]]_temperature_live'
+        primary: >-
+          {% set t = states(entity) | float(none) %}
+          {{ '%.2f °C' | format(t) if t is not none else 'Waiting…' }}
+        secondary: >-
+          {% set s = states('sensor.mmc_w505_[[id]]_measurement_status') %}
+          {% if s in ['fast_measuring', 'fast_calculated'] %}
+            Quick measurement
+          {% elif s in ['fast_ready', 'full_measuring', 'full_calculated'] %}
+            Full measurement
+          {% else %}
+            Connecting…
+          {% endif %}
+        icon: mdi:thermometer
+        icon_color: >-
+          {% set t = states(entity) | float(0) %}
+          {% if t == 0 %}
+            grey
+          {% elif t >= 38.5 %}
+            red
+          {% elif t >= 38 %}
+            orange
+          {% elif t >= 37 %}
+            yellow
+          {% else %}
+            green
+          {% endif %}
+        layout: horizontal
+        tap_action:
+          action: more-info
+        card_mod:
+          style:
+            .: |
+              ha-card {
+                {% set temp = states('sensor.mmc_w505_[[id]]_temperature_live') | float(0) %}
+                {% set progress = states('sensor.mmc_w505_[[id]]_progress') | float(0) %}
+                {% set progress = [ [progress, 0] | max, 100] | min %}
+
+                {% if temp == 0 %}
+                  --active-color: 158, 158, 158;
+                {% elif temp >= 38.5 %}
+                  --active-color: 244, 67, 54;
+                {% elif temp >= 38 %}
+                  --active-color: 255, 152, 0;
+                {% elif temp >= 37 %}
+                  --active-color: 255, 193, 7;
+                {% else %}
+                  --active-color: 76, 175, 80;
+                {% endif %}
+
+                --bar-width: {{ progress }}%;
+                background-color: #1c1c1c !important;
+                background-image:
+                  radial-gradient(
+                    circle at 24px 24px,
+                    rgba(var(--active-color), 0.35) 0%,
+                    rgba(var(--active-color), 0.1) 45%,
+                    transparent 85%
+                  ),
+                  linear-gradient(
+                    to right,
+                    rgba(255,255,255,0.1),
+                    rgba(255,255,255,0.1)
+                  ) !important;
+                background-size: 100% 100%, 100% 6px !important;
+                background-position: top left, bottom left !important;
+                background-repeat: no-repeat !important;
+                border: none !important;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+                isolation: isolate;
+                padding-right: 55px !important;
+                padding-bottom: 6px !important;
+                box-sizing: border-box;
+                --card-primary-font-size: 1.5rem !important;
+                --card-primary-line-height: 1.3 !important;
+                transition: background 0.5s ease;
+              }
+
+              ha-card::before {
+                content: '{{ progress | round(0) | int }}%';
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                color: rgb(var(--active-color));
+                background: rgba(var(--active-color), 0.12);
+                border: 1px solid rgba(var(--active-color), 0.25);
+                padding: 4px 8px;
+                border-radius: 6px;
+                z-index: 3;
+              }
+
+              ha-card::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                height: 6px;
+                width: var(--bar-width);
+                background: linear-gradient(
+                  90deg,
+                  rgba(var(--active-color), 0.4) 0%,
+                  rgba(var(--active-color), 1) 100%
+                );
+                box-shadow: 0 -2px 15px rgba(var(--active-color), 0.8);
+                transition: width 0.5s ease-out;
+                animation: temperature-flow 2s infinite ease-in-out;
+                pointer-events: none;
+                z-index: 3;
+              }
+
+              @keyframes temperature-flow {
+                0%, 100% { filter: brightness(1); }
+                50% { filter: brightness(1.4); }
+              }
+
+              mushroom-shape-icon {
+                --icon-size: 64px;
+                overflow: visible !important;
+              }
+
+            mushroom-shape-icon$: |
+              .shape {
+                {% set temp = states('sensor.mmc_w505_[[id]]_temperature_live') | float(0) %}
+
+                {% if temp == 0 %}
+                  {% set rgb = '158,158,158' %}
+                  {% set anim = 'none' %}
+                  {% set duration = 4 %}
+                  {% set intensity = 0 %}
+                {% elif temp >= 38.5 %}
+                  {% set rgb = '244,67,54' %}
+                  {% set anim = 'temp-hot-pulse' %}
+                  {% set duration = 1.5 %}
+                  {% set intensity = 1 %}
+                {% elif temp >= 38 %}
+                  {% set rgb = '255,152,0' %}
+                  {% set anim = 'temp-warm-pulse' %}
+                  {% set duration = 2.4 %}
+                  {% set intensity = 0.85 %}
+                {% elif temp >= 37 %}
+                  {% set rgb = '255,193,7' %}
+                  {% set anim = 'temp-wave' %}
+                  {% set duration = 3.2 %}
+                  {% set intensity = 0.7 %}
+                {% else %}
+                  {% set rgb = '76,175,80' %}
+                  {% set anim = 'temp-breathe' %}
+                  {% set duration = 4 %}
+                  {% set intensity = 0.5 %}
+                {% endif %}
+
+                --temp-rgb: {{ rgb }};
+                --temp-intensity: {{ intensity }};
+                --temp-duration: {{ duration }}s;
+                --icon-color: rgb(var(--temp-rgb)) !important;
+                --shape-color: rgba(var(--temp-rgb), 0.15) !important;
+                background-color: rgba(var(--temp-rgb), 0.1) !important;
+                border: 1px solid rgba(var(--temp-rgb), 0.15);
+                position: relative;
+                overflow: visible !important;
+                transform-origin: 50% 60%;
+                animation: {{ anim }} var(--temp-duration) ease-in-out infinite !important;
+              }
+
+              .shape::before,
+              .shape::after {
+                content: '';
+                position: absolute;
+                border-radius: inherit;
+                pointer-events: none;
+                opacity: var(--temp-intensity);
+              }
+
+              .shape::before {
+                inset: -6px;
+                animation: temp-glow var(--temp-duration) ease-in-out infinite;
+              }
+
+              .shape::after {
+                inset: -16px;
+                animation: temp-halo var(--temp-duration) ease-in-out infinite;
+                mix-blend-mode: screen;
+              }
+
+              @keyframes temp-breathe {
+                0%, 100% { transform: scale(0.97); }
+                50% { transform: scale(1.05); }
+              }
+
+              @keyframes temp-wave {
+                0%, 100% { transform: translateX(0) scale(1); }
+                25% { transform: translateX(-1px) scale(1.03); }
+                50% { transform: translateY(-2px) scale(1.06); }
+                75% { transform: translateX(1px) scale(1.03); }
+              }
+
+              @keyframes temp-warm-pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.08); }
+              }
+
+              @keyframes temp-hot-pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.12); }
+              }
+
+              @keyframes temp-glow {
+                0%, 100% {
+                  box-shadow:
+                    0 0 12px 2px rgba(var(--temp-rgb), 0.4),
+                    0 0 24px 5px rgba(var(--temp-rgb), 0.3);
+                }
+                50% {
+                  box-shadow:
+                    0 0 24px 6px rgba(var(--temp-rgb), 0.9),
+                    0 0 48px 12px rgba(var(--temp-rgb), 0.6);
+                }
+              }
+
+              @keyframes temp-halo {
+                0%, 100% {
+                  box-shadow: 0 0 50px 15px rgba(var(--temp-rgb), 0.2);
+                }
+                50% {
+                  box-shadow: 0 0 100px 35px rgba(var(--temp-rgb), 0.45);
+                }
+              }
+
+  thermometer_result:
+    card:
+      type: conditional
+      conditions:
+        - condition: numeric_state
+          entity: 'sensor.mmc_w505_[[id]]_temperature_result'
+          above: 37
+        - condition: state
+          entity: 'binary_sensor.mmc_w505_[[id]]_result_fresh'
+          state: "on"
+      card:
+        type: custom:mushroom-legacy-template-card
+        entity: 'sensor.mmc_w505_[[id]]_temperature_result'
+        primary: >-
+          {{ '%.2f °C' | format(states(entity) | float(0)) }}
+        secondary: >-
+          {% set kind = states('sensor.mmc_w505_[[id]]_measurement_type') %}
+          {% set last = as_timestamp(states('sensor.mmc_w505_[[id]]_measurement_time'), none) %}
+          {% set fast = states('sensor.mmc_w505_[[id]]_temperature_fast') | float(none) %}
+          {% set fast_time = as_timestamp(states('sensor.mmc_w505_[[id]]_fast_time'), none) %}
+          {% set active = is_state('binary_sensor.mmc_w505_[[id]]_measurement_active', 'on') %}
+          {% set date = last | timestamp_custom('%d.%m at %H:%M', true) if last is not none else 'No data' %}
+          {% if kind == 'full' and fast is not none and fast_time is not none %}
+            {{ date ~ '\nQuick: ' ~ ('%.2f °C' | format(fast)) ~ ' · ' ~ (fast_time | timestamp_custom('%H:%M', true)) }}
+          {% elif kind == 'fast' and active %}
+            {{ date ~ '\nWaiting for full measurement' }}
+          {% elif kind == 'fast' %}
+            {{ date ~ '\nFull measurement not completed' }}
+          {% else %}
+            {{ date }}
+          {% endif %}
+        multiline_secondary: true
+        icon: mdi:thermometer
+        icon_color: >-
+          {% set t = states(entity) | float(0) %}
+          {% if t >= 38.5 %}
+            red
+          {% elif t >= 38 %}
+            orange
+          {% else %}
+            yellow
+          {% endif %}
+        layout: horizontal
+        tap_action:
+          action: more-info
+        card_mod:
+          style:
+            .: |
+              ha-card {
+                {% set temp = states('sensor.mmc_w505_[[id]]_temperature_result') | float(0) %}
+                {% set kind = states('sensor.mmc_w505_[[id]]_measurement_type') %}
+
+                {% if temp >= 38.5 %}
+                  --active-color: 244, 67, 54;
+                {% elif temp >= 38 %}
+                  --active-color: 255, 152, 0;
+                {% else %}
+                  --active-color: 255, 193, 7;
+                {% endif %}
+
+                background-color: #1c1c1c !important;
+                border: 0px solid rgba(var(--active-color), 0.3) !important;
+                border-radius: 12px;
+                position: relative;
+                overflow: hidden;
+                isolation: isolate;
+                padding-right: 80px !important;
+                box-sizing: border-box;
+                --card-primary-font-size: 1.5rem !important;
+                --card-primary-line-height: 1.3 !important;
+              }
+
+              ha-card::before {
+                content: '{{ "FULL" if kind == "full" else "QUICK" }}';
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                font-size: 10px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                color: rgb(var(--active-color));
+                background: rgba(var(--active-color), 0.15);
+                border: 1px solid rgba(var(--active-color), 0.25);
+                padding: 5px 8px;
+                border-radius: 6px;
+                z-index: 3;
+              }
+
+              mushroom-shape-icon {
+                --icon-size: 64px;
+                overflow: visible !important;
+              }
+
+              mushroom-state-info {
+                transform: translateX(6px) !important;
+              }
+
+            mushroom-shape-icon$: |
+              .shape {
+                {% set temp = states('sensor.mmc_w505_[[id]]_temperature_result') | float(0) %}
+
+                {% if temp >= 38.5 %}
+                  {% set rgb = '244,67,54' %}
+                  {% set duration = 1.8 %}
+                {% elif temp >= 38 %}
+                  {% set rgb = '255,152,0' %}
+                  {% set duration = 2.8 %}
+                {% else %}
+                  {% set rgb = '255,193,7' %}
+                  {% set duration = 4 %}
+                {% endif %}
+
+                --temp-rgb: {{ rgb }};
+                --icon-color: rgb(var(--temp-rgb)) !important;
+                --shape-color: rgba(var(--temp-rgb), 0.15) !important;
+                background-color: rgba(var(--temp-rgb), 0.1) !important;
+                position: relative;
+                overflow: visible !important;
+                animation: result-pulse {{ duration }}s ease-in-out infinite !important;
+              }
+
+              .shape::before {
+                content: '';
+                position: absolute;
+                inset: -5px;
+                border-radius: inherit;
+                pointer-events: none;
+                animation: result-glow 3s ease-in-out infinite;
+              }
+
+              @keyframes result-pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.07); }
+              }
+
+              @keyframes result-glow {
+                0%, 100% {
+                  box-shadow:
+                    0 0 10px 2px rgba(var(--temp-rgb), 0.3),
+                    0 0 25px 5px rgba(var(--temp-rgb), 0.2);
+                }
+                50% {
+                  box-shadow:
+                    0 0 20px 5px rgba(var(--temp-rgb), 0.7),
+                    0 0 45px 10px rgba(var(--temp-rgb), 0.4);
+                }
+              }
+
+  # Optional: both cards for one thermometer, with a single ID.
+  thermometer:
+    card:
+      type: vertical-stack
+      cards:
+        - type: custom:decluttering-card
+          template: thermometer_measurement
+          variables:
+            - id: '[[id]]'
+        - type: custom:decluttering-card
+          template: thermometer_result
+          variables:
+            - id: '[[id]]'

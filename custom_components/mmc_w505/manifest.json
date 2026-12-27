@@ -1,0 +1,24 @@
+{
+  "domain": "mmc_w505",
+  "name": "Xiaomi MMC-W505",
+  "version": "0.1.1",
+  "config_flow": true,
+  "bluetooth": [
+    {
+      "service_data_uuid": "0000fe95-0000-1000-8000-00805f9b34fb",
+      "connectable": false
+    }
+  ],
+  "dependencies": [
+    "bluetooth",
+    "bluetooth_adapters"
+  ],
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "codeowners": [
+    "@CasperAVK"
+  ],
+  "requirements": [],
+  "documentation": "https://github.com/CasperAVK/xiaomi-mmc-w505",
+  "issue_tracker": "https://github.com/CasperAVK/xiaomi-mmc-w505/issues"
+}

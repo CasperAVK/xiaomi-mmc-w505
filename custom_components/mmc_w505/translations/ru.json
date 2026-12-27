@@ -1,0 +1,84 @@
+{
+  "title": "Xiaomi MMC-W505",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Добавление градусника",
+        "description": "Включите градусник. Обнаруженные адреса: {found}. Введите MAC-адрес.",
+        "data": {
+          "address": "MAC-адрес"
+        }
+      },
+      "confirm": {
+        "title": "Обнаружен MMC-W505",
+        "description": "Добавить градусник {address}?"
+      }
+    },
+    "error": {
+      "invalid_address": "Некорректный MAC-адрес"
+    },
+    "abort": {
+      "already_configured": "Устройство уже добавлено",
+      "already_in_progress": "Настройка уже идёт",
+      "not_supported": "Это не MMC-W505"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature_live": {
+        "name": "Текущая температура"
+      },
+      "temperature_fast": {
+        "name": "Быстрый результат"
+      },
+      "temperature_full": {
+        "name": "Полный результат"
+      },
+      "temperature_result": {
+        "name": "Последний результат"
+      },
+      "measurement_type": {
+        "name": "Тип результата"
+      },
+      "measurement_status": {
+        "name": "Этап измерения"
+      },
+      "fast_time": {
+        "name": "Время быстрого замера"
+      },
+      "full_time": {
+        "name": "Время полного замера"
+      },
+      "measurement_time": {
+        "name": "Время последнего замера"
+      },
+      "elapsed": {
+        "name": "Прошло секунд"
+      },
+      "remaining": {
+        "name": "Осталось секунд"
+      },
+      "progress": {
+        "name": "Прогресс"
+      },
+      "rssi": {
+        "name": "Уровень сигнала"
+      },
+      "proxy": {
+        "name": "Источник последнего BLE-пакета"
+      }
+    },
+    "binary_sensor": {
+      "measurement_active": {
+        "name": "Идёт измерение"
+      },
+      "connected": {
+        "name": "Bluetooth подключён"
+      },
+      "result_fresh": {
+        "name": "Результат актуален 24 часа"
+      }
+    }
+  }
+}

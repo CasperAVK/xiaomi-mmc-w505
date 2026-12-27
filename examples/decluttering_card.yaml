@@ -1,0 +1,5 @@
+# Example only: replace abcd with the last four hexadecimal digits of your thermometer MAC.
+type: custom:decluttering-card
+template: thermometer
+variables:
+  - id: abcd

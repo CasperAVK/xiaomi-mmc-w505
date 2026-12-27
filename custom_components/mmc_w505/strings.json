@@ -1,0 +1,84 @@
+{
+  "title": "Xiaomi MMC-W505",
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add thermometer",
+        "description": "Turn on the thermometer. Discovered addresses: {found}. Enter its MAC address.",
+        "data": {
+          "address": "MAC address"
+        }
+      },
+      "confirm": {
+        "title": "MMC-W505 discovered",
+        "description": "Add thermometer {address}?"
+      }
+    },
+    "error": {
+      "invalid_address": "Invalid MAC address"
+    },
+    "abort": {
+      "already_configured": "Already configured",
+      "already_in_progress": "Configuration is already in progress",
+      "not_supported": "Not an MMC-W505"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature_live": {
+        "name": "Live temperature"
+      },
+      "temperature_fast": {
+        "name": "Fast temperature"
+      },
+      "temperature_full": {
+        "name": "Full temperature"
+      },
+      "temperature_result": {
+        "name": "Last result"
+      },
+      "measurement_type": {
+        "name": "Measurement type"
+      },
+      "measurement_status": {
+        "name": "Measurement status"
+      },
+      "fast_time": {
+        "name": "Fast measurement time"
+      },
+      "full_time": {
+        "name": "Full measurement time"
+      },
+      "measurement_time": {
+        "name": "Last measurement time"
+      },
+      "elapsed": {
+        "name": "Elapsed"
+      },
+      "remaining": {
+        "name": "Remaining"
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "rssi": {
+        "name": "RSSI"
+      },
+      "proxy": {
+        "name": "Last advertisement source"
+      }
+    },
+    "binary_sensor": {
+      "measurement_active": {
+        "name": "Measuring"
+      },
+      "connected": {
+        "name": "Bluetooth connected"
+      },
+      "result_fresh": {
+        "name": "Result within 24 hours"
+      }
+    }
+  }
+}
