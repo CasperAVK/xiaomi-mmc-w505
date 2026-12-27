@@ -9,6 +9,15 @@
 <img src="custom_components/mmc_w505/brand/icon.png" alt="Неофициальный значок MMC-W505" width="96" align="right">
 
 Неофициальная локальная интеграция для BLE-градусника Xiaomi / Miaomiaoce MMC-W505 (MiBeacon ID `0x0391`). Использует штатную подсистему Bluetooth Home Assistant. Не требует специальной прошивки ESP, MQTT, облака Xiaomi или bind key.
+<p align="center">
+  <img src="https://www.vopmart.com/media/wysiwyg/Xiaomi/Mijia/Mijia_Medical_Electronic_Thermometer-04.jpg"
+       alt="Градусник Xiaomi Mijia MMC-W505"
+       width="450">
+  <br>
+  <b>Умный Bluetooth-градусник Xiaomi Mijia MMC-W505</b>
+  <br>
+  <sub>Источник фотографии: <a href="https://www.vopmart.com/xiaomi-mijia-medical-electronic-thermometer.html">Vopmart</a></sub>
+</p>
 
 ## Возможности
 
