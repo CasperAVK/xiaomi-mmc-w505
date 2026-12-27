@@ -1,5 +1,9 @@
 # Xiaomi MMC-W505 for Home Assistant
 
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=CasperAVK&repository=xiaomi-mmc-w505&category=integration)
+[![Protocol tests](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/tests.yml/badge.svg)](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/tests.yml)
+[![Repository validation](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/validate.yml/badge.svg)](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/validate.yml)
+
 [Русский](README_RU.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/CasperAVK/xiaomi-mmc-w505/issues)
 
 <img src="custom_components/mmc_w505/brand/icon.png" alt="Unofficial MMC-W505 thermometer icon" width="96" align="right">
@@ -19,6 +23,12 @@ It uses Home Assistant's shared Bluetooth subsystem rather than requiring dedica
 - Support for connectable Home Assistant Bluetooth adapters and standard ESPHome Bluetooth Proxies.
 - Optional Lovelace examples with color-coded icons, animated progress and a result card.
 
+## Dashboard preview
+
+![Screenshot of live thermometer progress and stored result cards](images/dashboard.webp)
+
+The upper card shows the live temperature and progress of a new measurement. The lower card shows the previously stored full reading and the quick reading from that session.
+
 ## Requirements and known compatibility
 
 - Home Assistant with a working Bluetooth integration. This first public package uses a conservative HACS minimum of **2026.11.2**, the Home Assistant version used during development; older versions have not been verified.
@@ -32,6 +42,9 @@ The integration was tested by its developer/user on ESPHome Bluetooth Proxies. D
 ### HACS — custom repository
 
 This project is distributed as a custom repository, not yet as an approved default HACS listing.
+
+**Quick installation:** [open this repository in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=CasperAVK&repository=xiaomi-mmc-w505&category=integration). The link opens HACS in your Home Assistant instance when HACS and My Home Assistant are configured. Confirm adding the repository and downloading the integration. If the link does not work, follow the manual custom-repository steps below.
+
 
 1. Open HACS in Home Assistant and select **⋮ → Custom repositories**.
 2. Enter `https://github.com/CasperAVK/xiaomi-mmc-w505`, select **Integration**, and add it.

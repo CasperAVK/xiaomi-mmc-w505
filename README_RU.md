@@ -1,5 +1,9 @@
 # Xiaomi MMC-W505 для Home Assistant
 
+[![Открыть в HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=CasperAVK&repository=xiaomi-mmc-w505&category=integration)
+[![Protocol tests](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/tests.yml/badge.svg)](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/tests.yml)
+[![Repository validation](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/validate.yml/badge.svg)](https://github.com/CasperAVK/xiaomi-mmc-w505/actions/workflows/validate.yml)
+
 [English](README.md) · [История версий](CHANGELOG.md) · [Сообщить об ошибке](https://github.com/CasperAVK/xiaomi-mmc-w505/issues)
 
 <img src="custom_components/mmc_w505/brand/icon.png" alt="Неофициальный значок MMC-W505" width="96" align="right">
@@ -17,6 +21,12 @@
 - Совместимость с активными BLE-адаптерами HA и стандартными ESPHome Bluetooth Proxy.
 - Готовые базовые и анимированные карточки Lovelace.
 
+## Пример карточек
+
+![Скриншот карточек температуры и прогресса измерения](images/dashboard.webp)
+
+Сверху — текущая температура и прогресс нового измерения. Снизу — предыдущий сохранённый результат полного замера и быстрый результат той же сессии.
+
 ## Требования
 
 Home Assistant с рабочей интеграцией Bluetooth и доступным адаптером, поддерживающим BLE и активные подключения: встроенный Bluetooth мини-ПК, совместимый USB-адаптер или ESPHome Bluetooth Proxy с активными соединениями.
@@ -28,6 +38,9 @@ Home Assistant с рабочей интеграцией Bluetooth и досту�
 ### Через HACS
 
 Интеграция пока не включена в основной каталог HACS. Добавляется как пользовательский репозиторий:
+
+**Быстрая установка:** [открыть репозиторий в HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=CasperAVK&repository=xiaomi-mmc-w505&category=integration). Кнопка открывает HACS в вашем Home Assistant, если он уже установлен и настроен My Home Assistant. Подтвердите добавление репозитория и загрузку интеграции. Если кнопка не сработала, воспользуйтесь ручным добавлением ниже.
+
 
 1. Откройте HACS → меню **⋮ → Пользовательские репозитории**.
 2. Укажите `https://github.com/CasperAVK/xiaomi-mmc-w505` и тип **Integration / Интеграция**. Нажмите «Добавить».
