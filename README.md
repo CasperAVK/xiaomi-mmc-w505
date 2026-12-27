@@ -17,9 +17,10 @@ It uses Home Assistant's shared Bluetooth subsystem rather than requiring dedica
        width="450">
   <br>
   <b>Xiaomi Mijia MMC-W505 Bluetooth Thermometer</b>
+</p>
 ## Features
 
-</p>
+
 - Live sensor temperature during an active BLE GATT session.
 - Preliminary quick reading and final full reading; both are retained from the same measurement session when received.
 - Measurement status, elapsed time, estimated time remaining and progress.
