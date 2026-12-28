@@ -1,4 +1,23 @@
 # Changelog
+## [0.1.3] - 2026-12-28
+
+### Added
+- Automatic P1, P2 and P3 profile detection.
+- Configurable user profile names.
+- Independent measurement results and timestamps per profile.
+- General and per-profile result_recent binary sensors.
+- New Decluttering Card and AlertTicker examples.
+
+### Improved
+- Persistent measurement history.
+- Duplicate BLE packet handling.
+- Profile-aware quick and full measurement processing.
+- Extended automated protocol tests.
+
+### Compatibility
+- Existing entities and device configurations are preserved.
+- Profile support is optional.
+- No changes to ESPHome Bluetooth Proxy firmware are required.
 ## 0.1.2 — HACS installation and repository improvements
 
 - Confirmed successful installation via HACS.
