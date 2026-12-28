@@ -7,3 +7,7 @@ STATUS_NAMES = {
     1: "starting", 2: "fast_measuring", 3: "fast_calculated",
     7: "fast_ready", 5: "full_measuring", 6: "full_calculated", 8: "completed",
 }
+
+PROFILES = (1, 2, 3)
+RESULT_FRESH_SECONDS = 86400
+RESULT_RECENT_SECONDS = 60

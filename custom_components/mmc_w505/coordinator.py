@@ -11,7 +11,7 @@ from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.storage import Store
 from datetime import timedelta
 
-from .const import CHARACTERISTIC, DOMAIN
+from .const import CHARACTERISTIC, DOMAIN, PROFILES
 from .model import Measurement
 from .parser import is_model, parse_advertisement, parse_frame
 
@@ -23,13 +23,14 @@ ADVERTISEMENT_AGE = 15
 
 
 class Thermometer:
-    def __init__(self, hass, address):
+    def __init__(self, hass, address, options=None):
         self.hass = hass
         self.address = address.upper()
         self.suffix = self.address.replace(":", "")[-4:].lower()
         self.name = f"MMC-W505 {self.suffix.upper()}"
         self.store = Store(hass, 1, f"{DOMAIN}.{self.address.replace(':', '').lower()}")
         self.model = Measurement()
+        self.profile_names = self._profile_names(options or {})
         self.connected = False
         self.rssi = None
         self.source = None
@@ -40,7 +41,7 @@ class Thermometer:
         self._last_ad = -1e9
         self._last_ad_timestamp = -1e9
         self._last_attempt = -1e9
-        self._fresh = False
+        self._visibility = self._visibility_state(time())
         self._stopping = False
         self._want_connection = False
         self._saved_snapshot = self.model.snapshot()
@@ -49,7 +50,7 @@ class Thermometer:
         restored = await self.store.async_load()
         self.model = Measurement(restored)
         self._saved_snapshot = self.model.snapshot()
-        self._fresh = self.model.fresh(time())
+        self._visibility = self._visibility_state(time())
 
     @callback
     def async_subscribe(self, listener):
@@ -64,13 +65,36 @@ class Thermometer:
             # Single store per MAC; save completed results immediately on next
             # event-loop turn, independently of HA entity last_changed.
             self.store.async_delay_save(self.model.snapshot, 0)
-        self._fresh = self.model.fresh(time())
+        self._visibility = self._visibility_state(time())
         for listener in tuple(self._listeners):
             listener()
 
+    @staticmethod
+    def _profile_names(options):
+        return {p: str(options.get(f"p{p}_name") or "").strip() or f"P{p}"
+                for p in PROFILES}
+
+    def profile_name(self, profile):
+        return self.profile_names.get(profile)
+
+    @callback
+    def update_options(self, options):
+        self.profile_names = self._profile_names(options)
+        self._publish()
+
+    def _visibility_state(self, now):
+        return {p: (self.model.fresh(now, p), self.model.recent(now, p))
+                for p in (None, *PROFILES)}
+
     @property
     def fresh(self):
-        return self._fresh
+        return self._visibility[None][0]
+
+    def result_fresh(self, profile=None):
+        return self._visibility[profile][0]
+
+    def result_recent(self, profile=None):
+        return self._visibility[profile][1]
 
     @callback
     def async_start(self):
@@ -127,7 +151,7 @@ class Thermometer:
                 self.model.interrupt()
                 changed = True
             self._want_connection = False
-        if self.model.fresh(time()) != self._fresh:
+        if self._visibility_state(time()) != self._visibility:
             changed = True
         if changed:
             self._publish()
@@ -165,6 +189,8 @@ class Thermometer:
                 _LOGGER.debug("%s: unrecognized GATT packet %s", self.name, payload.hex())
                 return
             last_notify = self._last_packet = monotonic()
+            if frame.profile != self.model.profile:
+                _LOGGER.debug("%s: GATT profile %s", self.name, frame.profile)
             self.model.frame(frame, time())
             self._publish()
             if frame.status == 8 and frame.displayed is not None:

@@ -1,7 +1,7 @@
 """Decoders based on captured MMC-W505 packets, not generic 2A1E."""
 from dataclasses import dataclass
 
-from .const import FE95, STATUS_NAMES
+from .const import FE95, PROFILES, STATUS_NAMES
 
 
 @dataclass(frozen=True)
@@ -19,6 +19,7 @@ class Frame:
     displayed: float | None
     remaining: int
     duration: int
+    profile: int | None = None
 
 
 def u16(data: bytes, index: int) -> int:
@@ -59,4 +60,5 @@ def parse_frame(data: bytes) -> Frame | None:
     if elapsed > 1800 or remaining > duration or duration > 1800:
         return None
     return Frame(data[1], elapsed, temperature(data, 8),
-                 temperature(data, 10), remaining, duration)
+                 temperature(data, 10), remaining, duration,
+                 data[12] if data[12] in PROFILES else None)

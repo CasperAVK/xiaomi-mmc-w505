@@ -67,6 +67,81 @@
       },
       "proxy": {
         "name": "Last advertisement source"
+      },
+      "profile": {
+        "name": "Selected profile"
+      },
+      "profile_name": {
+        "name": "Selected profile name"
+      },
+      "result_profile": {
+        "name": "Last result profile"
+      },
+      "result_profile_name": {
+        "name": "Last result profile name"
+      },
+      "p1_temperature_fast": {
+        "name": "P1 · Fast temperature"
+      },
+      "p1_temperature_full": {
+        "name": "P1 · Full temperature"
+      },
+      "p1_temperature_result": {
+        "name": "P1 · Last result"
+      },
+      "p1_measurement_type": {
+        "name": "P1 · Measurement type"
+      },
+      "p1_fast_time": {
+        "name": "P1 · Fast measurement time"
+      },
+      "p1_full_time": {
+        "name": "P1 · Full measurement time"
+      },
+      "p1_measurement_time": {
+        "name": "P1 · Last measurement time"
+      },
+      "p2_temperature_fast": {
+        "name": "P2 · Fast temperature"
+      },
+      "p2_temperature_full": {
+        "name": "P2 · Full temperature"
+      },
+      "p2_temperature_result": {
+        "name": "P2 · Last result"
+      },
+      "p2_measurement_type": {
+        "name": "P2 · Measurement type"
+      },
+      "p2_fast_time": {
+        "name": "P2 · Fast measurement time"
+      },
+      "p2_full_time": {
+        "name": "P2 · Full measurement time"
+      },
+      "p2_measurement_time": {
+        "name": "P2 · Last measurement time"
+      },
+      "p3_temperature_fast": {
+        "name": "P3 · Fast temperature"
+      },
+      "p3_temperature_full": {
+        "name": "P3 · Full temperature"
+      },
+      "p3_temperature_result": {
+        "name": "P3 · Last result"
+      },
+      "p3_measurement_type": {
+        "name": "P3 · Measurement type"
+      },
+      "p3_fast_time": {
+        "name": "P3 · Fast measurement time"
+      },
+      "p3_full_time": {
+        "name": "P3 · Full measurement time"
+      },
+      "p3_measurement_time": {
+        "name": "P3 · Last measurement time"
       }
     },
     "binary_sensor": {
@@ -78,6 +153,40 @@
       },
       "result_fresh": {
         "name": "Result within 24 hours"
+      },
+      "result_recent": {
+        "name": "Result within 1 minute"
+      },
+      "p1_result_fresh": {
+        "name": "P1 · Result within 24 hours"
+      },
+      "p1_result_recent": {
+        "name": "P1 · Result within 1 minute"
+      },
+      "p2_result_fresh": {
+        "name": "P2 · Result within 24 hours"
+      },
+      "p2_result_recent": {
+        "name": "P2 · Result within 1 minute"
+      },
+      "p3_result_fresh": {
+        "name": "P3 · Result within 24 hours"
+      },
+      "p3_result_recent": {
+        "name": "P3 · Result within 1 minute"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Profile names",
+        "description": "Assign display names to profiles P1–P3 on this thermometer. A blank name uses the profile number.",
+        "data": {
+          "p1_name": "P1 name",
+          "p2_name": "P2 name",
+          "p3_name": "P3 name"
+        }
       }
     }
   }

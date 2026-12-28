@@ -67,6 +67,81 @@
       },
       "proxy": {
         "name": "Источник последнего BLE-пакета"
+      },
+      "profile": {
+        "name": "Выбранный профиль"
+      },
+      "profile_name": {
+        "name": "Имя выбранного профиля"
+      },
+      "result_profile": {
+        "name": "Профиль последнего результата"
+      },
+      "result_profile_name": {
+        "name": "Имя профиля последнего результата"
+      },
+      "p1_temperature_fast": {
+        "name": "P1 · Быстрый результат"
+      },
+      "p1_temperature_full": {
+        "name": "P1 · Полный результат"
+      },
+      "p1_temperature_result": {
+        "name": "P1 · Последний результат"
+      },
+      "p1_measurement_type": {
+        "name": "P1 · Тип результата"
+      },
+      "p1_fast_time": {
+        "name": "P1 · Время быстрого замера"
+      },
+      "p1_full_time": {
+        "name": "P1 · Время полного замера"
+      },
+      "p1_measurement_time": {
+        "name": "P1 · Время последнего замера"
+      },
+      "p2_temperature_fast": {
+        "name": "P2 · Быстрый результат"
+      },
+      "p2_temperature_full": {
+        "name": "P2 · Полный результат"
+      },
+      "p2_temperature_result": {
+        "name": "P2 · Последний результат"
+      },
+      "p2_measurement_type": {
+        "name": "P2 · Тип результата"
+      },
+      "p2_fast_time": {
+        "name": "P2 · Время быстрого замера"
+      },
+      "p2_full_time": {
+        "name": "P2 · Время полного замера"
+      },
+      "p2_measurement_time": {
+        "name": "P2 · Время последнего замера"
+      },
+      "p3_temperature_fast": {
+        "name": "P3 · Быстрый результат"
+      },
+      "p3_temperature_full": {
+        "name": "P3 · Полный результат"
+      },
+      "p3_temperature_result": {
+        "name": "P3 · Последний результат"
+      },
+      "p3_measurement_type": {
+        "name": "P3 · Тип результата"
+      },
+      "p3_fast_time": {
+        "name": "P3 · Время быстрого замера"
+      },
+      "p3_full_time": {
+        "name": "P3 · Время полного замера"
+      },
+      "p3_measurement_time": {
+        "name": "P3 · Время последнего замера"
       }
     },
     "binary_sensor": {
@@ -78,6 +153,40 @@
       },
       "result_fresh": {
         "name": "Результат актуален 24 часа"
+      },
+      "result_recent": {
+        "name": "Результат актуален 1 минуту"
+      },
+      "p1_result_fresh": {
+        "name": "P1 · Результат актуален 24 часа"
+      },
+      "p1_result_recent": {
+        "name": "P1 · Результат актуален 1 минуту"
+      },
+      "p2_result_fresh": {
+        "name": "P2 · Результат актуален 24 часа"
+      },
+      "p2_result_recent": {
+        "name": "P2 · Результат актуален 1 минуту"
+      },
+      "p3_result_fresh": {
+        "name": "P3 · Результат актуален 24 часа"
+      },
+      "p3_result_recent": {
+        "name": "P3 · Результат актуален 1 минуту"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Имена профилей",
+        "description": "Назначьте имена профилям P1–P3 этого градусника. Пустое имя использует номер профиля.",
+        "data": {
+          "p1_name": "Имя P1",
+          "p2_name": "Имя P2",
+          "p3_name": "Имя P3"
+        }
       }
     }
   }

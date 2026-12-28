@@ -1,0 +1,230 @@
+# AlertTicker Card (HACS), v0.1.3. Replace abcd with MAC suffix.
+# Copy alert list for a second thermometer with another suffix.
+# Profile-specific alerts stay visible even if another person measures later.
+type: custom:alert-ticker-card
+cycle_interval: 5
+cycle_animation: slide
+show_when_clear: false
+show_counter: true
+alerts:
+  - entity: sensor.mmc_w505_abcd_p1_temperature_result
+    operator: ">="
+    state: "38.5"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p1_result_fresh
+        state: "on"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p1_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p1_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p1_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p1_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: emergency
+    priority: 1
+
+  - entity: sensor.mmc_w505_abcd_p1_temperature_result
+    operator: ">="
+    state: "38"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p1_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p1_temperature_result
+        operator: "<"
+        state: "38.5"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p1_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p1_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p1_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p1_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: temperature
+    priority: 2
+
+  - entity: sensor.mmc_w505_abcd_p1_temperature_result
+    operator: ">="
+    state: "37"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p1_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p1_temperature_result
+        operator: "<"
+        state: "38"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p1_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p1_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p1_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p1_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: caution
+    priority: 3
+
+  - entity: sensor.mmc_w505_abcd_p2_temperature_result
+    operator: ">="
+    state: "38.5"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p2_result_fresh
+        state: "on"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p2_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p2_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p2_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p2_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: emergency
+    priority: 1
+
+  - entity: sensor.mmc_w505_abcd_p2_temperature_result
+    operator: ">="
+    state: "38"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p2_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p2_temperature_result
+        operator: "<"
+        state: "38.5"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p2_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p2_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p2_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p2_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: temperature
+    priority: 2
+
+  - entity: sensor.mmc_w505_abcd_p2_temperature_result
+    operator: ">="
+    state: "37"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p2_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p2_temperature_result
+        operator: "<"
+        state: "38"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p2_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p2_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p2_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p2_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: caution
+    priority: 3
+
+  - entity: sensor.mmc_w505_abcd_p3_temperature_result
+    operator: ">="
+    state: "38.5"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p3_result_fresh
+        state: "on"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p3_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p3_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p3_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p3_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: emergency
+    priority: 1
+
+  - entity: sensor.mmc_w505_abcd_p3_temperature_result
+    operator: ">="
+    state: "38"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p3_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p3_temperature_result
+        operator: "<"
+        state: "38.5"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p3_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p3_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p3_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p3_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: temperature
+    priority: 2
+
+  - entity: sensor.mmc_w505_abcd_p3_temperature_result
+    operator: ">="
+    state: "37"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_p3_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_p3_temperature_result
+        operator: "<"
+        state: "38"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_p3_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_p3_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_p3_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_p3_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: caution
+    priority: 3
+
+  - entity: sensor.mmc_w505_abcd_temperature_result
+    operator: ">="
+    state: "38.5"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_result_profile
+        state: "unknown"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: emergency
+    priority: 1
+
+  - entity: sensor.mmc_w505_abcd_temperature_result
+    operator: ">="
+    state: "38"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_temperature_result
+        operator: "<"
+        state: "38.5"
+      - entity: sensor.mmc_w505_abcd_result_profile
+        state: "unknown"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: temperature
+    priority: 2
+
+  - entity: sensor.mmc_w505_abcd_temperature_result
+    operator: ">="
+    state: "37"
+    conditions_logic: and
+    conditions:
+      - entity: binary_sensor.mmc_w505_abcd_result_fresh
+        state: "on"
+      - entity: sensor.mmc_w505_abcd_temperature_result
+        operator: "<"
+        state: "38"
+      - entity: sensor.mmc_w505_abcd_result_profile
+        state: "unknown"
+    message: >-
+      {{ state_attr('sensor.mmc_w505_abcd_temperature_result', 'profile_name') or 'Неизвестный профиль' }}: {{ '%.2f' | format(states('sensor.mmc_w505_abcd_temperature_result') | float(0)) }} °C
+    secondary_text: >-
+      {% set t = as_timestamp(states('sensor.mmc_w505_abcd_measurement_time'), none) %}
+      {{ t | timestamp_custom('%d.%m в %H:%M', true) if t is not none else 'Нет данных' }} ·
+      {{ 'Полное измерение' if is_state('sensor.mmc_w505_abcd_measurement_type', 'full') else 'Быстрое измерение' }}
+    theme: caution
+    priority: 3

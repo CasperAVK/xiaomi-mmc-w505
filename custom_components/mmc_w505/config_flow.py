@@ -4,8 +4,9 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.components import bluetooth
 from homeassistant.const import CONF_ADDRESS
+from homeassistant.core import callback
 
-from .const import DOMAIN
+from .const import DOMAIN, PROFILES
 from .parser import is_model
 
 
@@ -21,6 +22,11 @@ class MMCW505ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     def __init__(self):
         self.address = None
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        return MMCW505OptionsFlow()
 
     def _create(self):
         return self.async_create_entry(
@@ -57,3 +63,21 @@ class MMCW505ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         field = vol.Required(CONF_ADDRESS, default=found[0]) if found else vol.Required(CONF_ADDRESS)
         return self.async_show_form(step_id="user", data_schema=vol.Schema({field: str}), errors=errors,
                                     description_placeholders={"found": ", ".join(sorted(set(found))) or "—"})
+
+
+class MMCW505OptionsFlow(config_entries.OptionsFlow):
+    """Assign names to the three verified profiles, per thermometer."""
+
+    async def async_step_init(self, user_input=None):
+        if user_input is not None:
+            options = dict(self.config_entry.options)
+            for p in PROFILES:
+                key = f"p{p}_name"
+                options[key] = user_input.get(key, "").strip() or f"P{p}"
+            return self.async_create_entry(title="", data=options)
+        schema = vol.Schema({
+            vol.Optional(f"p{p}_name", default=self.config_entry.options.get(
+                f"p{p}_name", f"P{p}")): str
+            for p in PROFILES
+        })
+        return self.async_show_form(step_id="init", data_schema=schema)
