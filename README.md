@@ -30,6 +30,20 @@ It uses Home Assistant's shared Bluetooth subsystem rather than requiring dedica
 - Support for connectable Home Assistant Bluetooth adapters and standard ESPHome Bluetooth Proxies.
 - Optional Lovelace examples with color-coded icons, animated progress and a result card.
 
+## User profiles (since v0.1.3)
+
+- Automatic detection of P1, P2 and P3 user profiles.
+- Custom profile names for each thermometer.
+- Independent quick and full measurement results for each profile.
+- Measurement timestamps preserved across Home Assistant restarts.
+- Optional one-minute result freshness sensor.
+
+Profile support is optional. All existing general temperature
+sensors and dashboard cards continue to work independently
+of the selected profile.
+
+[User profiles documentation](docs/profiles.md)
+
 ## Dashboard preview
 
 ![Screenshot of live thermometer progress and stored result cards](images/dashboard.webp)
